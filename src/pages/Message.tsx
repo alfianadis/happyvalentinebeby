@@ -1,0 +1,65 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ChevronRight } from 'lucide-react';
+import confetti from 'canvas-confetti';
+
+const Message: React.FC = () => {
+    const navigate = useNavigate();
+    const message = `
+Hello My Valentine! ❤️
+
+I'm so lucky to have you as my co-op partner in this game of life. Every level is better with you by my side.
+
+You're the high score in my heart, the pixel-perfect match for me. Thank you for being my favorite notification and my favorite person.
+
+Love you always!
+    `.trim();
+
+    const [displayedText, setDisplayedText] = useState('');
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        if (index < message.length) {
+            const timeout = setTimeout(() => {
+                setDisplayedText((prev) => prev + message[index]);
+                setIndex((prev) => prev + 1);
+            }, 50); // Typing speed
+            return () => clearTimeout(timeout);
+        } else {
+            // Trigger confetti when typing finishes
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ff69b4', '#ffffff']
+            });
+        }
+    }, [index, message]);
+
+    return (
+        <div className="flex flex-col h-full relative">
+            <div className="flex-1 bg-pink-900/10 p-4 border-2 border-pink-700/50 rounded-lg overflow-y-auto mb-16 custom-scrollbar shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]">
+                <pre className="font-pixel whitespace-pre-wrap text-xs md:text-base leading-relaxed text-pink-300">
+                    {displayedText}
+                    <span className="animate-blink">_</span>
+                </pre>
+            </div>
+
+            <div className="absolute bottom-0 right-0 p-4 w-full flex justify-end bg-gradient-to-t from-[#100510] via-[#100510] to-transparent">
+                {index >= message.length && (
+                    <motion.button
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        onClick={() => navigate('/gallery')}
+                        className="flex items-center gap-2 px-4 py-2 bg-pink-600 text-black font-bold hover:bg-pink-500 transition-colors border-b-4 border-pink-800 active:border-b-0 active:translate-y-1 text-sm md:text-base"
+                    >
+                        SWEET MEMORIES <ChevronRight size={16} />
+                    </motion.button>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default Message;
