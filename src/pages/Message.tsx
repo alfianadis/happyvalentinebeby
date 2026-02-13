@@ -7,13 +7,16 @@ import confetti from 'canvas-confetti';
 const Message: React.FC = () => {
     const navigate = useNavigate();
     const message = `
-Hello My Valentine! Beby Maurencia❤️
+Hello My Valentine! Beby Maurencia ❤️
 
-I'm so lucky to have you as my co-op partner in this game of life. Every level is better with you by my side.
+Selamat Hari Kasih Sayang untuk orang yang selalu aku semogakan.
 
-You're the high score in my heart, the pixel-perfect match for me. Thank you for being my favorite notification and my favorite person.
+Terima kasih sudah jadi alasan senyumku setiap hari.
+Thank you for being my favorite notification and my favorite person.
 
-Love you always!
+Semoga kita selalu saling jaga dan tetap satu sama lain.
+
+Love you always, sayanggg 🤍
     `.trim();
 
     const [displayedText, setDisplayedText] = useState('');
