@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
@@ -7,7 +7,7 @@ import confetti from 'canvas-confetti';
 const Message: React.FC = () => {
     const navigate = useNavigate();
     const message = `
-Hello My Valentine! ❤️
+Hello My Valentine! Beby Maurencia❤️
 
 I'm so lucky to have you as my co-op partner in this game of life. Every level is better with you by my side.
 
@@ -18,13 +18,28 @@ Love you always!
 
     const [displayedText, setDisplayedText] = useState('');
     const [index, setIndex] = useState(0);
+    const typingSound = useRef<HTMLAudioElement | null>(null);
+
+    useEffect(() => {
+        // Initialize sound
+        typingSound.current = new Audio('https://www.soundjay.com/communication/typewriter-clack-1.mp3');
+        typingSound.current.volume = 0.3;
+    }, []);
 
     useEffect(() => {
         if (index < message.length) {
             const timeout = setTimeout(() => {
                 setDisplayedText((prev) => prev + message[index]);
                 setIndex((prev) => prev + 1);
-            }, 50); // Typing speed
+
+                // Play typing sound
+                if (typingSound.current) {
+                    typingSound.current.currentTime = 0;
+                    typingSound.current.play().catch(() => {
+                        // Ignore play errors
+                    });
+                }
+            }, 70); // Slightly slower for better sound sync
             return () => clearTimeout(timeout);
         } else {
             // Trigger confetti when typing finishes

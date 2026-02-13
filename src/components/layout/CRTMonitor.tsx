@@ -7,18 +7,19 @@ interface CRTMonitorProps {
 
 export const CRTMonitor: React.FC<CRTMonitorProps> = ({ children }) => {
     return (
-        <div className="relative min-h-screen bg-black flex items-center justify-center p-4 overflow-hidden">
+        <div className="relative min-h-screen bg-black flex items-center justify-center p-2 md:p-4 overflow-x-hidden">
             <FloatingHearts />
             {/* Casing */}
-            <div className="relative w-full max-w-4xl min-h-[50vh] md:aspect-[4/3] bg-zinc-800 rounded-3xl p-3 md:p-8 shadow-[0_0_0_2px_#333,0_0_0_10px_#111] border-t-4 md:border-t-8 border-l-4 md:border-l-8 border-zinc-700 border-b-4 md:border-b-8 border-r-4 md:border-r-8 border-zinc-900 flex flex-col">
+            <div className="relative w-full max-w-4xl min-h-[85vh] md:aspect-[4/3] bg-zinc-800 rounded-3xl p-2 md:p-8 shadow-[0_0_0_2px_#333,0_0_0_10px_#111] border-t-2 md:border-t-8 border-l-2 md:border-l-8 border-zinc-700 border-b-2 md:border-b-8 border-r-2 md:border-r-8 border-zinc-900 flex flex-col">
 
                 {/* Screen Container */}
-                <div className="relative flex-1 w-full bg-[#100510] rounded-[1rem] md:rounded-[2rem] overflow-hidden shadow-inner ring-4 ring-black/50 min-h-[400px] md:min-h-0">
+                <div className="relative flex-1 w-full bg-[#100510] rounded-[1rem] md:rounded-[2rem] overflow-hidden shadow-inner ring-4 ring-black/50 min-h-[450px] md:min-h-0 flex flex-col">
 
                     {/* Content Layer */}
-                    <div className="relative z-10 w-full h-full p-4 md:p-6 text-pink-400 font-pixel overflow-y-auto custom-scrollbar">
+                    <div className="relative z-10 w-full h-full p-3 md:p-6 text-pink-400 font-pixel overflow-y-auto custom-scrollbar flex flex-col">
                         {children}
                     </div>
+
 
                     {/* CRT Effects Layer */}
                     <div className="absolute inset-0 z-20 pointer-events-none">

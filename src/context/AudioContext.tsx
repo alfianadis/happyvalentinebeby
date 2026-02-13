@@ -47,7 +47,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             {/* Using a royalty-free 8-bit style track from a CDN or placeholder */}
             <audio
                 ref={audioRef}
-                src="https://www.chosic.com/wp-content/uploads/2021/04/And-So-It-Begins-Inspired-By-8-Bit.mp3"
+                src="https://www.chosic.com/wp-content/uploads/2020/06/Warm-Memories-Emotional-Inspiring-Piano.mp3"
                 loop
                 onEnded={() => setIsPlaying(false)}
             />

@@ -22,8 +22,9 @@ const Home: React.FC = () => {
             >
                 <h1 className="text-3xl md:text-6xl text-pink-400 font-bold mb-4 animate-pulse shadow-pink-500 drop-shadow-[0_0_10px_rgba(236,72,153,0.5)]">
                     HAPPY<br />VALENTINE'S
+
                 </h1>
-                <p className="text-sm md:text-xl text-pink-600">PLAYER 2 READY?</p>
+                <p className="text-sm md:text-xl text-pink-600">Beby Maurencia</p>
             </motion.div>
 
             <motion.button
@@ -39,9 +40,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 bg-pink-500/20 blur-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.button>
 
-            <div className="absolute bottom-4 text-[8px] md:text-[10px] text-pink-800">
-                © 2026 RETRO LOVE CO.
-            </div>
+
         </div>
     );
 };
